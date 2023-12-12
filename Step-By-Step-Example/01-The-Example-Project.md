@@ -69,7 +69,7 @@ erDiagram
     
 ```
 
-The [keywords](glossary.md) we learned in on this page:
+The keywords we learned in on this page:
 
 * The whole tree/forest of concepts is called the _**DomainSchema**_.
 
