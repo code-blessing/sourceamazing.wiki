@@ -1,7 +1,4 @@
-# Creating Builders and DSLs
-
-
-## Writing builder interfaces
+## Writing builder/DSL interfaces
 
 Write the first builder to build a HtmlPage concept:
 
@@ -188,7 +185,7 @@ These annotations define fix values for some facets.
 
 With this last builder, we are complete and can start using this DSLs/Builders.
 
-# Using the builder interfaces
+## Using the builder/DSL interfaces
 
 As defined at the beginning, we have on the `HtmlFormDslDomainUnit` class the new method 
 `collectInputData` that have to be overwritten. One parameter of this method is our first 
@@ -216,7 +213,7 @@ We can now use this interface to define a new HTML page, in this example to regi
 
 ```
 
-### Next steps
+## Next steps
 
 Before we can start writing output templates, we have to introduce accessor methods to access 
 the values we added by the DSL.

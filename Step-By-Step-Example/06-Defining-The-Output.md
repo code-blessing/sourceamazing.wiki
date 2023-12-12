@@ -1,5 +1,3 @@
-# Defining the output templates and writing files
-
 ## Using the kotlin concept interfaces to fill the templates
 
 Create a kotlin file like the one below. 
@@ -45,7 +43,6 @@ way using our interfaces.
 
 ## Write the HTML files
 
-
 The last thing we have to do is to connect our Template class with the 
 Domain unit class.
 Replace the method `collectTargetFiles` in the kotlin class 
@@ -73,7 +70,7 @@ define with help of it the HTML file path and the content of the HTML file.
 The SourceAmazing framework will write this file for you if you add it 
 to the `targetFilesCollector`.
 
-### Run the code generator for the third time
+### Run the code generator time
 
 Run the SourceAmazing code generator again using the gradle command line:
 ```
@@ -83,6 +80,8 @@ Run the SourceAmazing code generator again using the gradle command line:
 As a result, you should have in the directory _WebContent_ one HTML file 
 _Domains.html_ generated.
 Play around by adding some more HTML page definitions into the DSL.
+
+## You finished this tutorial successfully
 
 Congratulation! Your code generation journey with more sophisticated beautiful 
 code has started right now.

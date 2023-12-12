@@ -1,5 +1,3 @@
-# Installation
-
 Let us start and build step by step our little html form generator.
 The example is also downloadable by cloning this wiki repository.
 
@@ -189,7 +187,7 @@ WebContent/*
 ```
 We ignore all generated HTML files in the `WebContent` directory.
 
-### Run the code generator time
+### Run the code generator 
 
 Run the SourceAmazing code generator using the gradle command line:
 ```
@@ -201,7 +199,7 @@ be printed out.
 
 Congratulation, your code generator is running.
 
-### Next steps
+## Next steps
 
 It is time to define the _concepts_ and _facets_ of our HTML form code 
 generator.

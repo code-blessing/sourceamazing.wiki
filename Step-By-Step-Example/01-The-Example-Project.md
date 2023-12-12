@@ -1,5 +1,3 @@
-# The HTML forms example project
-
 Let's assume that we want to build the HTML source code for a simple 
 HTML GUI to manage person-related information like their names and address 
 information or the company they are working for.
@@ -81,7 +79,7 @@ like _HtmlPage_, _HtmlPageSection_, _HtmlInputField_.
 * Each Concept can have multiple _**Facets**_ 
 like _pageTitle_, _sections_, _sectionName_, _fields_, _fieldName_, _required_, _maxFieldLength_.
 
-### The output of the code generation
+## The output of the code generation
 
 To work with the given input, we need to fill it into a template text 
 and to write the template output to a source file, the resulting HTML file.

@@ -1,4 +1,4 @@
-# Defining the output templates and writing files
+## Defining methods to access the concepts
 
 To get the data that was filled-in with help of the DSL/Builders, we can define 
 methods on the DomainSchema class.
@@ -36,6 +36,7 @@ interface HtmlFormDomainSchema {
 }
 ```
 
+## Defining methods to access the facets of a concept
 On the returned concept interfaces, you can specify methods to access the facet values. 
 Here are the three concept classes with the additional accessor methods (the methods with `@QueryFacet`):
 
@@ -96,6 +97,6 @@ type. When an optional value is defined (= `minimumOccurrences = 0, maximumOccur
 you may return a nullable type, like `Long?`. And if more than one value is accepted, than 
 you should use a List or a Set of this type, e.g. `List<Long>`
 
-### Next steps
+## Next steps
 
 Now that we have the input data and can access that, we should write some templates to generate HTML pages.

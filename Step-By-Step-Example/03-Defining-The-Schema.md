@@ -1,5 +1,3 @@
-# Defining the input schema and input data
-
 ## Defining the Domain Schema with Kotlin interfaces
 
 Let us define the main concepts as kotlin interfaces with help 
@@ -123,7 +121,7 @@ interface HtmlInputFieldConcept {
 ```
 Note: It doesn't matter how you name your interfaces!
 
-### Next steps
+## Next steps
 
 As we have the concepts and its facets defined, we should write a DSL 
 to easily maintain the input data.

@@ -1,5 +1,3 @@
-# Example application "HTML forms"
-
 We will learn about SourceAmazing and code generation with a short tutorial 
 where we will create some HTML forms.
 
@@ -11,4 +9,5 @@ When generating code, you always have to cover following parts:
 3. The _templates_ to fill in the definition data into the placeholders 
 and the _filepaths_ where to write the filled-out templates.
 
-Learn about that by starting the step-by-step tutorial [here](01-the-example-project.md)
+We will cover this with an example application...
+
