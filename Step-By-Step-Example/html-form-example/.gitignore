@@ -1,0 +1,9 @@
+.gradle
+.idea
+**/.gradle
+build
+**/build
+tmp
+
+
+WebContent/*
