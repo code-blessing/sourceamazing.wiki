@@ -10,7 +10,7 @@ interface HtmlFormInputSchema {
     @BuilderMethod()
     @WithNewBuilder(HtmlPageBuilder::class)
     @NewConcept(concept = HtmlPageConcept::class, declareConceptAlias = "htmlPage")
-    @SetRandomConceptIdentifier(conceptToModifyAlias = "htmlPage")
+    @SetRandomConceptIdentifierValue(conceptToModifyAlias = "htmlPage")
     fun addHtmlPage(@SetFacetValue(conceptToModifyAlias = "htmlPage", facetToModify = HtmlPageConcept.PageTitleFacet::class)
                     pageTitle: String,
                     @InjectBuilder builder: HtmlPageBuilder.() -> Unit)

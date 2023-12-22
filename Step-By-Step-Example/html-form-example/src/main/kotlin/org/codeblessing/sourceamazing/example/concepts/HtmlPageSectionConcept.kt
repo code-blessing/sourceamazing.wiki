@@ -1,9 +1,9 @@
 package org.codeblessing.sourceamazing.example.concepts
 
 import org.codeblessing.sourceamazing.api.process.schema.annotations.Concept
-import org.codeblessing.sourceamazing.api.process.schema.annotations.Facet
-import org.codeblessing.sourceamazing.api.process.schema.annotations.FacetType
-import org.codeblessing.sourceamazing.api.process.schema.query.annotations.QueryFacet
+import org.codeblessing.sourceamazing.api.process.schema.annotations.StringFacet
+import org.codeblessing.sourceamazing.api.process.schema.annotations.ReferenceFacet
+import org.codeblessing.sourceamazing.api.process.schema.query.annotations.QueryFacetValue
 
 @Concept(facets = [
     HtmlPageSectionConcept.SectionNameFacet::class,
@@ -11,20 +11,19 @@ import org.codeblessing.sourceamazing.api.process.schema.query.annotations.Query
 ])
 interface HtmlPageSectionConcept {
 
-    @Facet(FacetType.TEXT, minimumOccurrences = 0)
+    @StringFacet(minimumOccurrences = 0)
     interface SectionNameFacet
 
-    @Facet(
-        FacetType.REFERENCE,
+    @ReferenceFacet(
         minimumOccurrences = 0,
         maximumOccurrences = 10,
         referencedConcepts = [HtmlInputFieldConcept::class]
     )
     interface FieldsFacet
 
-    @QueryFacet(SectionNameFacet::class)
+    @QueryFacetValue(SectionNameFacet::class)
     fun getSectionName(): String?
 
-    @QueryFacet(FieldsFacet::class)
+    @QueryFacetValue(FieldsFacet::class)
     fun getFieldsInSection(): List<HtmlInputFieldConcept>
 }

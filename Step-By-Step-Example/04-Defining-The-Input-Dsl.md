@@ -20,7 +20,7 @@ Then extend the `HtmlFormInputSchema` with the following method:
 
     @BuilderMethod()
     @NewConcept(concept = HtmlPageConcept::class, declareConceptAlias = "htmlPage")
-    @SetRandomConceptIdentifier(conceptToModifyAlias = "htmlPage")
+    @SetRandomConceptIdentifierValue(conceptToModifyAlias = "htmlPage")
     @WithNewBuilder(HtmlPageBuilder::class)
     fun addHtmlPage(@SetFacetValue(conceptToModifyAlias = "htmlPage", facetToModify = HtmlPageConcept.PageTitleFacet::class)
                     pageTitle: String,
@@ -40,22 +40,22 @@ of the method is `@InjectBuilder builder: HtmlPageBuilder.() -> Unit`.
 concept, we need an alias, in this case "htmlPage".
 * Each concept must have a unique identifier. This identifier is to be referenced by other concepts. If you do not want 
 your instance of the HTMLPageConcept to be referenced, you can tell the framework to create a random 
-concept identifier, using the `@SetRandomConceptIdentifier(conceptToModifyAlias = "htmlPage")` annotation.
+concept identifier, using the `@SetRandomConceptIdentifierValue(conceptToModifyAlias = "htmlPage")` annotation.
 Mentioning the alias let the framework know, which concept is meant.
 
 > **_Defining ConceptIdentifier_**
 >
 > Each concept must have a unique identifier. This is to reference other concepts.
 >
-> The `@SetRandomConceptIdentifier` annotation generates for you a random concept identifier.
+> The `@SetRandomConceptIdentifierValue` annotation generates for you a random concept identifier.
 > If you want to set the concept identifier manually, this can be done
 >
 > ```
-> fun addHtmlPage(@ConceptIdentifier("htmlPage") htmlPageConceptId: ConceptIdentifier, ...)
+> fun addHtmlPage(@ConceptIdentifierValue("htmlPage") htmlPageConceptId: ConceptIdentifier, ...)
 > ```
 > or in its shorter form
 > ```
-> fun addHtmlPage(@ConceptIdentifier("htmlPage") htmlPageConceptId: String, ...)
+> fun addHtmlPage(@ConceptIdentifierValue("htmlPage") htmlPageConceptId: String, ...)
 > ```
 >
 
@@ -92,7 +92,7 @@ interface HtmlPageBuilder {
     @BuilderMethod
     @WithNewBuilder(HtmlPageSectionBuilder::class)
     @NewConcept(concept = HtmlPageSectionConcept::class, declareConceptAlias = "htmlSection")
-    @SetRandomConceptIdentifier(conceptToModifyAlias = "htmlSection")
+    @SetRandomConceptIdentifierValue(conceptToModifyAlias = "htmlSection")
     @SetAliasConceptIdentifierReferenceFacetValue(conceptToModifyAlias = "htmlPage", facetToModify = HtmlPageConcept.SectionsFacet::class, referencedConceptAlias = "htmlSection")
     fun addHtmlSection(
         @InjectBuilder builder: HtmlPageSectionBuilder.() -> Unit
@@ -101,7 +101,7 @@ interface HtmlPageBuilder {
     @BuilderMethod
     @WithNewBuilder(HtmlPageSectionBuilder::class)
     @NewConcept(concept = HtmlPageSectionConcept::class, declareConceptAlias = "htmlSection")
-    @SetRandomConceptIdentifier(conceptToModifyAlias = "htmlSection")
+    @SetRandomConceptIdentifierValue(conceptToModifyAlias = "htmlSection")
     @SetAliasConceptIdentifierReferenceFacetValue(conceptToModifyAlias = "htmlPage", facetToModify = HtmlPageConcept.SectionsFacet::class, referencedConceptAlias = "htmlSection")
     fun addHtmlSection(
         @SetFacetValue(conceptToModifyAlias = "htmlSection", facetToModify = HtmlPageSectionConcept.SectionNameFacet::class) sectionName: String,
@@ -145,7 +145,7 @@ interface HtmlPageSectionBuilder {
 
     @BuilderMethod
     @NewConcept(concept = HtmlInputFieldConcept::class, declareConceptAlias = "htmlInputField")
-    @SetRandomConceptIdentifier(conceptToModifyAlias = "htmlInputField")
+    @SetRandomConceptIdentifierValue(conceptToModifyAlias = "htmlInputField")
     fun addInputField(
         @SetFacetValue(conceptToModifyAlias = "htmlInputField", HtmlInputFieldConcept.FieldNameFacet::class) fieldName: String,
         @SetFacetValue(conceptToModifyAlias = "htmlInputField", HtmlInputFieldConcept.RequiredFacet::class) required: Boolean = true,
@@ -154,9 +154,9 @@ interface HtmlPageSectionBuilder {
 
     @BuilderMethod
     @NewConcept(concept = HtmlInputFieldConcept::class, declareConceptAlias = "htmlInputField")
-    @SetRandomConceptIdentifier(conceptToModifyAlias = "htmlInputField")
+    @SetRandomConceptIdentifierValue(conceptToModifyAlias = "htmlInputField")
     @SetFixedBooleanFacetValue(conceptToModifyAlias = "htmlInputField", facetToModify = HtmlInputFieldConcept.RequiredFacet::class, value = true)
-    @SetFixedNumberFacetValue(conceptToModifyAlias = "htmlInputField", facetToModify = HtmlInputFieldConcept.MaxFieldLengthFacet::class, value = 255)
+    @SetFixedIntFacetValue(conceptToModifyAlias = "htmlInputField", facetToModify = HtmlInputFieldConcept.MaxFieldLengthFacet::class, value = 255)
     fun addInputField(
         @SetFacetValue(conceptToModifyAlias = "htmlInputField", HtmlInputFieldConcept.FieldNameFacet::class) fieldName: String,
     )
@@ -179,7 +179,7 @@ by annotations on this two methods, no additional builder is needed.
 The new annotations on this method are
 ```
 @SetFixedBooleanFacetValue(conceptToModifyAlias = "htmlInputField", facetToModify = HtmlInputFieldConcept.RequiredFacet::class, value = true)
-@SetFixedNumberFacetValue(conceptToModifyAlias = "htmlInputField", facetToModify = HtmlInputFieldConcept.MaxFieldLengthFacet::class, value = 255)
+@SetFixedIntFacetValue(conceptToModifyAlias = "htmlInputField", facetToModify = HtmlInputFieldConcept.MaxFieldLengthFacet::class, value = 255)
 ```
 These annotations define fix values for some facets.
 

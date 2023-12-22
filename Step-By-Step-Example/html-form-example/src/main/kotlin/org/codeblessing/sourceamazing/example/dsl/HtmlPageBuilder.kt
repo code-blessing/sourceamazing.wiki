@@ -11,7 +11,7 @@ interface HtmlPageBuilder {
     @BuilderMethod
     @WithNewBuilder(HtmlPageSectionBuilder::class)
     @NewConcept(concept = HtmlPageSectionConcept::class, declareConceptAlias = "htmlSection")
-    @SetRandomConceptIdentifier(conceptToModifyAlias = "htmlSection")
+    @SetRandomConceptIdentifierValue(conceptToModifyAlias = "htmlSection")
     @SetAliasConceptIdentifierReferenceFacetValue(conceptToModifyAlias = "htmlPage", facetToModify = HtmlPageConcept.SectionsFacet::class, referencedConceptAlias = "htmlSection")
     fun addHtmlSection(
         @InjectBuilder builder: HtmlPageSectionBuilder.() -> Unit
@@ -20,7 +20,7 @@ interface HtmlPageBuilder {
     @BuilderMethod
     @WithNewBuilder(HtmlPageSectionBuilder::class)
     @NewConcept(concept = HtmlPageSectionConcept::class, declareConceptAlias = "htmlSection")
-    @SetRandomConceptIdentifier(conceptToModifyAlias = "htmlSection")
+    @SetRandomConceptIdentifierValue(conceptToModifyAlias = "htmlSection")
     @SetAliasConceptIdentifierReferenceFacetValue(conceptToModifyAlias = "htmlPage", facetToModify = HtmlPageConcept.SectionsFacet::class, referencedConceptAlias = "htmlSection")
     fun addHtmlSection(
         @SetFacetValue(conceptToModifyAlias = "htmlSection", facetToModify = HtmlPageSectionConcept.SectionNameFacet::class) sectionName: String,

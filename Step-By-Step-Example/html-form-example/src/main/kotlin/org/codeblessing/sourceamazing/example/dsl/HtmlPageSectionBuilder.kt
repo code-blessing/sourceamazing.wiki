@@ -16,7 +16,7 @@ interface HtmlPageSectionBuilder {
 
     @BuilderMethod
     @NewConcept(concept = HtmlInputFieldConcept::class, declareConceptAlias = "htmlInputField")
-    @SetRandomConceptIdentifier(conceptToModifyAlias = "htmlInputField")
+    @SetRandomConceptIdentifierValue(conceptToModifyAlias = "htmlInputField")
     fun addInputField(
         @SetFacetValue(conceptToModifyAlias = "htmlInputField", HtmlInputFieldConcept.FieldNameFacet::class) fieldName: String,
         @SetFacetValue(conceptToModifyAlias = "htmlInputField", HtmlInputFieldConcept.RequiredFacet::class) required: Boolean = true,
@@ -25,9 +25,9 @@ interface HtmlPageSectionBuilder {
 
     @BuilderMethod
     @NewConcept(concept = HtmlInputFieldConcept::class, declareConceptAlias = "htmlInputField")
-    @SetRandomConceptIdentifier(conceptToModifyAlias = "htmlInputField")
+    @SetRandomConceptIdentifierValue(conceptToModifyAlias = "htmlInputField")
     @SetFixedBooleanFacetValue(conceptToModifyAlias = "htmlInputField", facetToModify = HtmlInputFieldConcept.RequiredFacet::class, value = true)
-    @SetFixedNumberFacetValue(conceptToModifyAlias = "htmlInputField", facetToModify = HtmlInputFieldConcept.MaxFieldLengthFacet::class, value = 255)
+    @SetFixedIntFacetValue(conceptToModifyAlias = "htmlInputField", facetToModify = HtmlInputFieldConcept.MaxFieldLengthFacet::class, value = 255)
     fun addInputField(
         @SetFacetValue(conceptToModifyAlias = "htmlInputField", HtmlInputFieldConcept.FieldNameFacet::class) fieldName: String,
     )

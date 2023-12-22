@@ -60,8 +60,8 @@ repositories {
 }
 
 dependencies {
-    implementation("org.codeblessing.sourceamazing:sourceamazing-api:2.0.0")
-    runtimeOnly("org.codeblessing.sourceamazing:sourceamazing-engine:2.0.0")
+    implementation("org.codeblessing.sourceamazing:sourceamazing-api:2.2.0")
+    runtimeOnly("org.codeblessing.sourceamazing:sourceamazing-engine:2.2.0")
 }
 
 application {

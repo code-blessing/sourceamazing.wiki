@@ -1,9 +1,10 @@
 package org.codeblessing.sourceamazing.example.concepts
 
 import org.codeblessing.sourceamazing.api.process.schema.annotations.Concept
-import org.codeblessing.sourceamazing.api.process.schema.annotations.Facet
-import org.codeblessing.sourceamazing.api.process.schema.annotations.FacetType
-import org.codeblessing.sourceamazing.api.process.schema.query.annotations.QueryFacet
+import org.codeblessing.sourceamazing.api.process.schema.annotations.StringFacet
+import org.codeblessing.sourceamazing.api.process.schema.annotations.BooleanFacet
+import org.codeblessing.sourceamazing.api.process.schema.annotations.IntFacet
+import org.codeblessing.sourceamazing.api.process.schema.query.annotations.QueryFacetValue
 
 @Concept(facets = [
     HtmlInputFieldConcept.FieldNameFacet::class,
@@ -12,24 +13,24 @@ import org.codeblessing.sourceamazing.api.process.schema.query.annotations.Query
 ])
 interface HtmlInputFieldConcept {
 
-    @Facet(FacetType.TEXT)
+    @StringFacet
     interface FieldNameFacet
 
-    @Facet(FacetType.BOOLEAN)
+    @BooleanFacet
     interface RequiredFacet
 
-    @Facet(FacetType.NUMBER)
+    @IntFacet
     interface MaxFieldLengthFacet
 
 
 
-    @QueryFacet(FieldNameFacet::class)
+    @QueryFacetValue(FieldNameFacet::class)
     fun getFieldName(): String
 
-    @QueryFacet(RequiredFacet::class)
+    @QueryFacetValue(RequiredFacet::class)
     fun isInputRequired(): Boolean
 
-    @QueryFacet(MaxFieldLengthFacet::class)
+    @QueryFacetValue(MaxFieldLengthFacet::class)
     fun getMaxFieldLength(): Long
 
 }

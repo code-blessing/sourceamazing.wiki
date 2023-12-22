@@ -30,14 +30,16 @@ interface HtmlFormDomainSchema {
 The schema points to the first concept `HtmlPageConcept`.
 That will define the HTML page concept as a kotlin interface. 
 Each concept is annotated with the `@Concept` annotation. 
-The facets of a concept are annotated with the `@Facet` annotation.
+The facets of a concept are annotated with the `@StringFacet`, 
+`@BooleanFacet`,`@IntFacet`,`@EnumFacet` and the `@ReferenceFacet` 
+annotations.
 
 ```
 package org.codeblessing.sourceamazing.example.concepts
 
 import org.codeblessing.sourceamazing.api.process.schema.annotations.Concept
-import org.codeblessing.sourceamazing.api.process.schema.annotations.Facet
-import org.codeblessing.sourceamazing.api.process.schema.annotations.FacetType
+import org.codeblessing.sourceamazing.api.process.schema.annotations.StringFacet
+import org.codeblessing.sourceamazing.api.process.schema.annotations.ReferenceFacet
 
 @Concept(facets = [
     HtmlPageConcept.PageTitleFacet::class,
@@ -45,11 +47,10 @@ import org.codeblessing.sourceamazing.api.process.schema.annotations.FacetType
 ])
 interface HtmlPageConcept {
 
-    @Facet(FacetType.TEXT)
+    @StringFacet
     interface PageTitleFacet
 
-    @Facet(
-        FacetType.REFERENCE,
+    @ReferenceFacet(
         minimumOccurrences = 1,
         maximumOccurrences = Int.MAX_VALUE,
         referencedConcepts = [HtmlPageSectionConcept::class]
@@ -63,8 +64,8 @@ Same as before with the page concept, we define the section concept and its face
 package org.codeblessing.sourceamazing.example.concepts
 
 import org.codeblessing.sourceamazing.api.process.schema.annotations.Concept
-import org.codeblessing.sourceamazing.api.process.schema.annotations.Facet
-import org.codeblessing.sourceamazing.api.process.schema.annotations.FacetType
+import org.codeblessing.sourceamazing.api.process.schema.annotations.StringFacet
+import org.codeblessing.sourceamazing.api.process.schema.annotations.ReferenceFacet
 
 @Concept(facets = [
     HtmlPageSectionConcept.SectionNameFacet::class,
@@ -72,11 +73,10 @@ import org.codeblessing.sourceamazing.api.process.schema.annotations.FacetType
 ])
 interface HtmlPageSectionConcept {
 
-    @Facet(FacetType.TEXT, minimumOccurrences = 0)
+    @StringFacet(minimumOccurrences = 0)
     interface SectionNameFacet
 
-    @Facet(
-        FacetType.REFERENCE,
+    @ReferenceFacet(
         minimumOccurrences = 0,
         maximumOccurrences = 10,
         referencedConcepts = [HtmlInputFieldConcept::class]
@@ -99,8 +99,9 @@ its facets:
 package org.codeblessing.sourceamazing.example.concepts
 
 import org.codeblessing.sourceamazing.api.process.schema.annotations.Concept
-import org.codeblessing.sourceamazing.api.process.schema.annotations.Facet
-import org.codeblessing.sourceamazing.api.process.schema.annotations.FacetType
+import org.codeblessing.sourceamazing.api.process.schema.annotations.BooleanFacet
+import org.codeblessing.sourceamazing.api.process.schema.annotations.StringFacet
+import org.codeblessing.sourceamazing.api.process.schema.annotations.IntFacet
 
 @Concept(facets = [
     HtmlInputFieldConcept.FieldNameFacet::class,
@@ -109,13 +110,13 @@ import org.codeblessing.sourceamazing.api.process.schema.annotations.FacetType
 ])
 interface HtmlInputFieldConcept {
 
-    @Facet(FacetType.TEXT)
+    @StringFacet
     interface FieldNameFacet
 
-    @Facet(FacetType.BOOLEAN)
+    @BooleanFacet
     interface RequiredFacet
 
-    @Facet(FacetType.NUMBER)
+    @IntFacet
     interface MaxFieldLengthFacet
 }
 ```

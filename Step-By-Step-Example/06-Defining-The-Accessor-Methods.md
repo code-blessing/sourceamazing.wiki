@@ -38,20 +38,21 @@ interface HtmlFormDomainSchema {
 
 ## Defining methods to access the facets of a concept
 On the returned concept interfaces, you can specify methods to access the facet values. 
-Here are the three concept classes with the additional accessor methods (the methods with `@QueryFacet`):
+Here are the three concept classes with the additional accessor methods 
+(the methods with `@QueryFacetValue`):
 
 The `HtmlPageConcept` concept interface:
 ```
 ...
-import org.codeblessing.sourceamazing.api.process.schema.query.annotations.QueryFacet
+import org.codeblessing.sourceamazing.api.process.schema.query.annotations.QueryFacetValue
 ...
 
 interface HtmlPageConcept {
 ...
-    @QueryFacet(PageTitleFacet::class)
+    @QueryFacetValue(PageTitleFacet::class)
     fun getHtmlPageTitle(): String
 
-    @QueryFacet(SectionsFacet::class)
+    @QueryFacetValue(SectionsFacet::class)
     fun getSectionsOfPage(): List<HtmlPageSectionConcept>
 }
 ```
@@ -59,15 +60,15 @@ interface HtmlPageConcept {
 The `HtmlPageSectionConcept` concept interface:
 ```
 ...
-import org.codeblessing.sourceamazing.api.process.schema.query.annotations.QueryFacet
+import org.codeblessing.sourceamazing.api.process.schema.query.annotations.QueryFacetValue
 ...
 
 interface HtmlPageSectionConcept {
 ...
-    @QueryFacet(SectionNameFacet::class)
+    @QueryFacetValue(SectionNameFacet::class)
     fun getSectionName(): String?
 
-    @QueryFacet(FieldsFacet::class)
+    @QueryFacetValue(FieldsFacet::class)
     fun getFieldsInSection(): List<HtmlInputFieldConcept>
 }
 ```
@@ -76,26 +77,27 @@ interface HtmlPageSectionConcept {
 The `HtmlInputFieldConcept` concept interface:
 ```
 ...
-import org.codeblessing.sourceamazing.api.process.schema.query.annotations.QueryFacet
+import org.codeblessing.sourceamazing.api.process.schema.query.annotations.QueryFacetValue
 ...
 
 interface HtmlInputFieldConcept {
 ...
-    @QueryFacet(FieldNameFacet::class)
+    @QueryFacetValue(FieldNameFacet::class)
     fun getFieldName(): String
 
-    @QueryFacet(RequiredFacet::class)
+    @QueryFacetValue(RequiredFacet::class)
     fun isInputRequired(): Boolean
 
-    @QueryFacet(MaxFieldLengthFacet::class)
-    fun getMaxFieldLength(): Long
+    @QueryFacetValue(MaxFieldLengthFacet::class)
+    fun getMaxFieldLength(): Int
 }
 ```
 You can define for one facet as many methods as you want. If you know that there is only 
-one value define (`minimumOccurrences = 1, maximumOccurrences = 1,`), you can return this 
-type. When an optional value is defined (= `minimumOccurrences = 0, maximumOccurrences = 1`), 
-you may return a nullable type, like `Long?`. And if more than one value is accepted, than 
-you should use a List or a Set of this type, e.g. `List<Long>`
+one value define (`minimumOccurrences = 1, maximumOccurrences = 1`), you can return this 
+type as single type, like `String`. When an optional value is defined 
+(`minimumOccurrences = 0, maximumOccurrences = 1`), you may return a nullable single type, 
+like `String?`. And if more than one value is accepted, than 
+you should use a List or a Set of this type, e.g. `List<String>`
 
 ## Next steps
 
