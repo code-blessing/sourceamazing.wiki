@@ -20,7 +20,7 @@ interface HtmlPageSectionBuilder {
     fun addInputField(
         @SetFacetValue(conceptToModifyAlias = "htmlInputField", HtmlInputFieldConcept.FieldNameFacet::class) fieldName: String,
         @SetFacetValue(conceptToModifyAlias = "htmlInputField", HtmlInputFieldConcept.RequiredFacet::class) required: Boolean = true,
-        @SetFacetValue(conceptToModifyAlias = "htmlInputField", HtmlInputFieldConcept.MaxFieldLengthFacet::class) maxFieldLength: Long = 255,
+        @SetFacetValue(conceptToModifyAlias = "htmlInputField", HtmlInputFieldConcept.MaxFieldLengthFacet::class) maxFieldLength: Int = 255,
     )
 
     @BuilderMethod
