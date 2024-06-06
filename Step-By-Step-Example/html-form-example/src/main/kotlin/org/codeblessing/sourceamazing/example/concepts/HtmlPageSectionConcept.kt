@@ -1,9 +1,9 @@
 package org.codeblessing.sourceamazing.example.concepts
 
-import org.codeblessing.sourceamazing.api.process.schema.annotations.Concept
-import org.codeblessing.sourceamazing.api.process.schema.annotations.StringFacet
-import org.codeblessing.sourceamazing.api.process.schema.annotations.ReferenceFacet
-import org.codeblessing.sourceamazing.api.process.schema.query.annotations.QueryFacetValue
+import org.codeblessing.sourceamazing.schema.api.annotations.Concept
+import org.codeblessing.sourceamazing.schema.api.annotations.QueryFacetValue
+import org.codeblessing.sourceamazing.schema.api.annotations.ReferenceFacet
+import org.codeblessing.sourceamazing.schema.api.annotations.StringFacet
 
 @Concept(facets = [
     HtmlPageSectionConcept.SectionNameFacet::class,

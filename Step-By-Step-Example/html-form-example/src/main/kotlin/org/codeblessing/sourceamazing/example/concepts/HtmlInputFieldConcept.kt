@@ -1,10 +1,10 @@
 package org.codeblessing.sourceamazing.example.concepts
 
-import org.codeblessing.sourceamazing.api.process.schema.annotations.Concept
-import org.codeblessing.sourceamazing.api.process.schema.annotations.StringFacet
-import org.codeblessing.sourceamazing.api.process.schema.annotations.BooleanFacet
-import org.codeblessing.sourceamazing.api.process.schema.annotations.IntFacet
-import org.codeblessing.sourceamazing.api.process.schema.query.annotations.QueryFacetValue
+import org.codeblessing.sourceamazing.schema.api.annotations.BooleanFacet
+import org.codeblessing.sourceamazing.schema.api.annotations.Concept
+import org.codeblessing.sourceamazing.schema.api.annotations.IntFacet
+import org.codeblessing.sourceamazing.schema.api.annotations.QueryFacetValue
+import org.codeblessing.sourceamazing.schema.api.annotations.StringFacet
 
 @Concept(facets = [
     HtmlInputFieldConcept.FieldNameFacet::class,
@@ -23,7 +23,6 @@ interface HtmlInputFieldConcept {
     interface MaxFieldLengthFacet
 
 
-
     @QueryFacetValue(FieldNameFacet::class)
     fun getFieldName(): String
 
@@ -31,6 +30,6 @@ interface HtmlInputFieldConcept {
     fun isInputRequired(): Boolean
 
     @QueryFacetValue(MaxFieldLengthFacet::class)
-    fun getMaxFieldLength(): Long
+    fun getMaxFieldLength(): Int
 
 }
