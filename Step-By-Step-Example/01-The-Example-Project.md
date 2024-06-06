@@ -38,12 +38,12 @@ characters that can be typed in (_maxFieldLength_)
 * And we define per _HtmlInputField_ whether you can leave the field blank 
 or not (_required_).
 
-As the three concepts stand in relation to each other, we need some additional 
+As the three concepts are in relation to each other, we need some additional 
 facets to connect them:
 * Each _HtmlPage_ has a facet to list its sections (_sections_).
 * Each _HtmlPageSection_ has a facet to list its input fields (_fields_)
 
-This brings us to the following tree of concepts, also called the _**domain schema**_:
+This brings us to the following tree of concepts, also called the _**schema**_:
 
 ```mermaid
 ---
@@ -69,11 +69,11 @@ erDiagram
     
 ```
 
-The keywords we learned in on this page:
+The keywords we learned on this page:
 
-* The whole tree/forest of concepts is called the _**DomainSchema**_.
+* The whole tree/forest of concepts is called the _**Schema**_.
 
-* The DomainSchema contains _**Concepts**_ 
+* The Schema contains _**Concepts**_ 
 like _HtmlPage_, _HtmlPageSection_, _HtmlInputField_.
 
 * Each Concept can have multiple _**Facets**_ 

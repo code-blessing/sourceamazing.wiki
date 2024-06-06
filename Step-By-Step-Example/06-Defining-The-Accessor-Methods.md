@@ -1,27 +1,27 @@
 ## Defining methods to access the concepts
 
 To get the data that was filled-in with help of the DSL/Builders, we can define 
-methods on the DomainSchema class.
+methods on the schema class.
 
-Change the `HtmlFormDomainSchema` interface by adding this method:
+Change the `HtmlFormSchema` interface by adding this method:
 
-```
+```kotlin
     @QueryConcepts(conceptClasses = [HtmlPageConcept::class])
     fun getPageConcepts(): List<HtmlPageConcept>
 ```
 This will collect all HtmlPageConcepts and return them as a list.
 
-The full `HtmlFormDomainSchema` should look like this:
+The full `HtmlFormSchema` should look like this:
 
-```
+```kotlin
 package org.codeblessing.sourceamazing.example
 
-import org.codeblessing.sourceamazing.api.process.schema.annotations.Schema
-import org.codeblessing.sourceamazing.api.process.schema.query.annotations.QueryConcepts
 
+import org.codeblessing.sourceamazing.example.concepts.HtmlInputFieldConcept
 import org.codeblessing.sourceamazing.example.concepts.HtmlPageConcept
 import org.codeblessing.sourceamazing.example.concepts.HtmlPageSectionConcept
-import org.codeblessing.sourceamazing.example.concepts.HtmlInputFieldConcept
+import org.codeblessing.sourceamazing.schema.api.annotations.QueryConcepts
+import org.codeblessing.sourceamazing.schema.api.annotations.Schema
 
 
 @Schema(concepts = [
@@ -29,22 +29,24 @@ import org.codeblessing.sourceamazing.example.concepts.HtmlInputFieldConcept
     HtmlPageSectionConcept::class,
     HtmlInputFieldConcept::class,
 ])
-interface HtmlFormDomainSchema {
+interface HtmlFormSchema {
 
     @QueryConcepts(conceptClasses = [HtmlPageConcept::class])
     fun getPageConcepts(): List<HtmlPageConcept>
 }
+
 ```
 
 ## Defining methods to access the facets of a concept
+
 On the returned concept interfaces, you can specify methods to access the facet values. 
 Here are the three concept classes with the additional accessor methods 
 (the methods with `@QueryFacetValue`):
 
 The `HtmlPageConcept` concept interface:
-```
+```kotlin
 ...
-import org.codeblessing.sourceamazing.api.process.schema.query.annotations.QueryFacetValue
+import org.codeblessing.sourceamazing.schema.api.annotations.QueryFacetValue
 ...
 
 interface HtmlPageConcept {
@@ -58,9 +60,9 @@ interface HtmlPageConcept {
 ```
 
 The `HtmlPageSectionConcept` concept interface:
-```
+```kotlin
 ...
-import org.codeblessing.sourceamazing.api.process.schema.query.annotations.QueryFacetValue
+import org.codeblessing.sourceamazing.schema.api.annotations.QueryFacetValue
 ...
 
 interface HtmlPageSectionConcept {
@@ -75,9 +77,9 @@ interface HtmlPageSectionConcept {
 
 
 The `HtmlInputFieldConcept` concept interface:
-```
+```kotlin
 ...
-import org.codeblessing.sourceamazing.api.process.schema.query.annotations.QueryFacetValue
+import org.codeblessing.sourceamazing.schema.api.annotations.QueryFacetValue
 ...
 
 interface HtmlInputFieldConcept {
@@ -101,4 +103,4 @@ you should use a List or a Set of this type, e.g. `List<String>`
 
 ## Next steps
 
-Now that we have the input data and can access that, we should write some templates to generate HTML pages.
+Now that we have the input data and can access it, we should finally write some templates to generate HTML pages.

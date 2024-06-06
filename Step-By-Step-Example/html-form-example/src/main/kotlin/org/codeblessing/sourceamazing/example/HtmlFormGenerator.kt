@@ -9,9 +9,9 @@ object HtmlFormGenerator {
     private val outputDirectory: Path = Paths.get("WebContent")
 
     fun generateHtmlForms(
-        schemaInstance: HtmlFormSchema,
+        htmlFormSchema: HtmlFormSchema,
     ) {
-        schemaInstance.getPageConcepts().forEach { page ->
+        htmlFormSchema.getPageConcepts().forEach { page ->
             val content = HtmlPageTemplate.createHtmlPageTemplate(page)
             val targetFile = outputDirectory.resolve("${page.getHtmlPageTitle()}.html")
             targetFile.writeText(content)

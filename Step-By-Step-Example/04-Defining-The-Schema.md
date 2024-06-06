@@ -6,14 +6,15 @@ of some annotations provided by SourceAmazing.
 First we define the root of all concepts, the domain schema. 
 This root is annotated with a `@Schema` annotation.
 
-```
+```kotlin
 package org.codeblessing.sourceamazing.example
 
-import org.codeblessing.sourceamazing.api.process.schema.annotations.Schema
 
+import org.codeblessing.sourceamazing.example.concepts.HtmlInputFieldConcept
 import org.codeblessing.sourceamazing.example.concepts.HtmlPageConcept
 import org.codeblessing.sourceamazing.example.concepts.HtmlPageSectionConcept
-import org.codeblessing.sourceamazing.example.concepts.HtmlInputFieldConcept
+import org.codeblessing.sourceamazing.schema.api.annotations.QueryConcepts
+import org.codeblessing.sourceamazing.schema.api.annotations.Schema
 
 
 @Schema(concepts = [
@@ -21,9 +22,9 @@ import org.codeblessing.sourceamazing.example.concepts.HtmlInputFieldConcept
     HtmlPageSectionConcept::class,
     HtmlInputFieldConcept::class,
 ])
-interface HtmlFormDomainSchema {
+interface HtmlFormSchema {
 
-  // nothing here for the moment
+  // currently no query functions defined
 }
 ```
 
@@ -34,12 +35,13 @@ The facets of a concept are annotated with the `@StringFacet`,
 `@BooleanFacet`,`@IntFacet`,`@EnumFacet` and the `@ReferenceFacet` 
 annotations.
 
-```
+```kotlin
 package org.codeblessing.sourceamazing.example.concepts
 
-import org.codeblessing.sourceamazing.api.process.schema.annotations.Concept
-import org.codeblessing.sourceamazing.api.process.schema.annotations.StringFacet
-import org.codeblessing.sourceamazing.api.process.schema.annotations.ReferenceFacet
+import org.codeblessing.sourceamazing.schema.api.annotations.Concept
+import org.codeblessing.sourceamazing.schema.api.annotations.QueryFacetValue
+import org.codeblessing.sourceamazing.schema.api.annotations.ReferenceFacet
+import org.codeblessing.sourceamazing.schema.api.annotations.StringFacet
 
 @Concept(facets = [
     HtmlPageConcept.PageTitleFacet::class,
@@ -58,14 +60,15 @@ interface HtmlPageConcept {
     interface SectionsFacet
 }
 ```
-Same as before with the page concept, we define the section concept and its facet: 
+Same as before with the page concept, we define the section concept and its facets: 
 
-```
+```kotlin
 package org.codeblessing.sourceamazing.example.concepts
 
-import org.codeblessing.sourceamazing.api.process.schema.annotations.Concept
-import org.codeblessing.sourceamazing.api.process.schema.annotations.StringFacet
-import org.codeblessing.sourceamazing.api.process.schema.annotations.ReferenceFacet
+import org.codeblessing.sourceamazing.schema.api.annotations.Concept
+import org.codeblessing.sourceamazing.schema.api.annotations.QueryFacetValue
+import org.codeblessing.sourceamazing.schema.api.annotations.ReferenceFacet
+import org.codeblessing.sourceamazing.schema.api.annotations.StringFacet
 
 @Concept(facets = [
     HtmlPageSectionConcept.SectionNameFacet::class,
@@ -95,13 +98,14 @@ the concept defined in the interface `HtmlInputFieldConcept`.
 As the last concept, we define the concept for an HTML input field and 
 its facets:
 
-```
+```kotlin
 package org.codeblessing.sourceamazing.example.concepts
 
-import org.codeblessing.sourceamazing.api.process.schema.annotations.Concept
-import org.codeblessing.sourceamazing.api.process.schema.annotations.BooleanFacet
-import org.codeblessing.sourceamazing.api.process.schema.annotations.StringFacet
-import org.codeblessing.sourceamazing.api.process.schema.annotations.IntFacet
+import org.codeblessing.sourceamazing.schema.api.annotations.BooleanFacet
+import org.codeblessing.sourceamazing.schema.api.annotations.Concept
+import org.codeblessing.sourceamazing.schema.api.annotations.IntFacet
+import org.codeblessing.sourceamazing.schema.api.annotations.QueryFacetValue
+import org.codeblessing.sourceamazing.schema.api.annotations.StringFacet
 
 @Concept(facets = [
     HtmlInputFieldConcept.FieldNameFacet::class,
@@ -118,14 +122,13 @@ interface HtmlInputFieldConcept {
 
     @IntFacet
     interface MaxFieldLengthFacet
+
 }
 ```
-Note: It doesn't matter how you name your interfaces!
+Note: It doesn't matter how you name your interfaces, only the annotation counts!
 
 ## Next steps
 
 As we have the concepts and its facets defined, we should write a DSL 
 to easily maintain the input data.
-
-To learn about that, go to [Defining the output](04-defining-the-output.md).
  
