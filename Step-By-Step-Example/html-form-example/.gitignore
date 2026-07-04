@@ -1,9 +1,0 @@
-.gradle
-.idea
-**/.gradle
-build
-**/build
-tmp
-
-schema
-WebContent/*

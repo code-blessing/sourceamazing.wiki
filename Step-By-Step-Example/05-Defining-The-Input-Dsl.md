@@ -1,246 +1,201 @@
 ## Writing builder/DSL interfaces
 
-Write the first builder to build a HtmlPage concept:
+Now we define the builder interfaces that let us collect data in a
+type-safe, DSL-like manner. Builders are Kotlin interfaces annotated
+with SourceAmazing annotations. SourceAmazing creates dynamic
+implementations of these interfaces at runtime.
+
+### The root builder: `PhonebookDsl`
+
+Write the root builder interface:
 
 ```kotlin
 package org.codeblessing.sourceamazing.example.dsl
 
-import org.codeblessing.sourceamazing.api.process.datacollection.annotations.*
+import org.codeblessing.sourceamazing.builder.api.annotations.Builder
+import org.codeblessing.sourceamazing.builder.api.annotations.BuilderMethod
+import org.codeblessing.sourceamazing.builder.api.annotations.ExpectedClazzModelFromSuperiorBuilder
+import org.codeblessing.sourceamazing.builder.api.annotations.InjectBuilder
+import org.codeblessing.sourceamazing.builder.api.annotations.NewClazzModel
+import org.codeblessing.sourceamazing.builder.api.annotations.SetAsValue
+import org.codeblessing.sourceamazing.builder.api.annotations.SetClazzModelOfAlias
+import org.codeblessing.sourceamazing.example.schema.Employee
+import org.codeblessing.sourceamazing.example.schema.EmployeePhonebook
 
 @Builder
-interface HtmlPageBuilder {
+@ExpectedClazzModelFromSuperiorBuilder(clazz = EmployeePhonebook::class, alias = "root")
+interface PhonebookDsl {
 
+    @BuilderMethod
+    @NewClazzModel(clazz = Employee::class, alias = "employee")
+    @SetClazzModelOfAlias(alias = "root", clazzProperty = "employees", referencedAlias = "employee")
+    fun employee(
+        @SetAsValue(alias = "employee", clazzProperty = "employeeName") name: String,
+        @InjectBuilder builder: EmployeeDsl.() -> Unit,
+    ): PhonebookDsl
 }
-```
-
-Then extend the `HtmlFormBuilder` with the following method:
-
-```kotlin
-...
-
-    @BuilderMethod()
-    @WithNewBuilder(HtmlPageBuilder::class)
-    @NewConcept(concept = HtmlPageConcept::class, declareConceptAlias = "htmlPage")
-    @SetRandomConceptIdentifierValue(conceptToModifyAlias = "htmlPage")
-    fun addHtmlPage(
-
-        @SetFacetValue(conceptToModifyAlias = "htmlPage", facetToModify = HtmlPageConcept.PageTitleFacet::class)
-        pageTitle: String,
-
-        @InjectBuilder
-        builder: HtmlPageBuilder.() -> Unit
-    )
-
-...
-
 ```
 
 Here a description about all the annotations:
-* The `@BuilderMethod` is mandatory and has to be on each method of an interface annotated with `@Builder`
-* The `@WithNewBuilder(HtmlPageBuilder::class)` annotation let the framework know, that this method should return
-  (for builders) or inject (for DSLs) an instance of `HtmlPageBuilder`. Here we use DSL style, that is why the last parameter 
-  of the method is `@InjectBuilder builder: HtmlPageBuilder.() -> Unit`.
-* The `@NewConcept(concept = HtmlPageConcept::class, declareConceptAlias = "htmlPage")` annotation let 
-  the framework know, that a new concept of type `HtmlPageConcept` is to be created. To later modify this 
-  concept, we need an alias name, in this case "htmlPage".
-* Each concept must have a unique identifier. This identifier is to be referenced by other concepts. If you do not want 
-  your instance of the HTMLPageConcept to be referenced, you can tell the framework to create a random 
-  concept identifier, using the `@SetRandomConceptIdentifierValue(conceptToModifyAlias = "htmlPage")` annotation.
-  Mentioning the alias let the framework know, which concept is meant.
 
-> **_Defining ConceptIdentifier_**
->
-> Each concept must have a unique identifier. This is to reference other concepts.
->
-> The `@SetRandomConceptIdentifierValue` annotation generates for you a random concept identifier.
-> If you want to set the concept identifier manually, this can be done with
->
-> ```
-> fun addHtmlPage(@ConceptIdentifierValue("htmlPage") htmlPageConceptId: ConceptIdentifier, ...)
-> ```
-> or in its shorter form
-> ```
-> fun addHtmlPage(@ConceptIdentifierValue("htmlPage") htmlPageConceptId: String, ...)
-> ```
->
+* The `@Builder` is mandatory and marks the interface as a builder interface.
+  SourceAmazing will create a dynamic implementation of this interface.
 
-* The `@SetFacetValue(conceptToModifyAlias = "htmlPage", facetToModify = HtmlPageConcept.PageTitleFacet::class) pageTitle: String` 
-part in the method forces the user of your `addHtmlPage` method to define the pageTitle directly when creating the HtmlPage concept.
-* The `@ConceptBuilder builder: HtmlPageBuilder.() -> Unit` part will let the framework inject an 
-implementation of the HtmlPageBuilder. To have a nice DSL feeling, this Builder is injected as the 
-`this` parameter.
+* The `@ExpectedClazzModelFromSuperiorBuilder(clazz = EmployeePhonebook::class, alias = "root")`
+  annotation declares that this builder expects an existing model of type
+  `EmployeePhonebook` to be accessible with the alias "root". Since this is
+  the root builder, SourceAmazing provides the root model automatically.
 
-> **_Using the builder pattern_**  
-> If you prefer the Builder pattern, you can leave away the last parameter
-> `@ConceptBuilder builder: HtmlPageBuilder.() -> Unit` and instead return the `HtmlPageBuilder`.
+* The `@BuilderMethod` is mandatory on each abstract method of a builder interface.
+  It tells the framework that this method should be dynamically implemented.
+
+* The `@NewClazzModel(clazz = Employee::class, alias = "employee")` annotation
+  tells the framework to create a new empty model of type `Employee` each time
+  this method is called. The new model is accessible with the alias "employee".
+
+* The `@SetClazzModelOfAlias(alias = "root", clazzProperty = "employees", referencedAlias = "employee")`
+  annotation adds the newly created "employee" model to the "employees" property
+  of the "root" model (the `EmployeePhonebook`).
+
+* The `@SetAsValue(alias = "employee", clazzProperty = "employeeName") name: String`
+  part assigns the method parameter `name` to the "employeeName" property of the
+  "employee" model.
+
+* The `@InjectBuilder builder: EmployeeDsl.() -> Unit` part will let the framework
+  inject an implementation of the `EmployeeDsl`. To have a nice DSL feeling, this
+  Builder is injected as the `this` parameter of the lambda.
+
+> **_Using the builder pattern_**
+> If you prefer the Builder pattern instead of the DSL pattern, you can leave away
+> the last parameter `@InjectBuilder builder: EmployeeDsl.() -> Unit` and instead
+> return the `EmployeeDsl` type.
 >
 > That would then look like this:
+> ```kotlin
+>     // ... same interface, same annotations as above
+>     fun employee(
+>         @SetAsValue(alias = "employee", clazzProperty = "employeeName") name: String,
+>     ): EmployeeDsl
 > ```
->     // ... same interface, same annotations ase above
->     fun addHtmlPage(@SetFacetValue(conceptToModifyAlias = "htmlPage", facetToModify = HtmlPageConcept.PageTitleFacet::class) pageTitle: String): HtmlPageBuilder
+
+### The nested builder: `EmployeeDsl`
+
+Now that we have the root builder, we define a nested builder for
+adding phone numbers to an employee:
+
+```kotlin
+package org.codeblessing.sourceamazing.example.dsl
+
+import org.codeblessing.sourceamazing.builder.api.annotations.Builder
+import org.codeblessing.sourceamazing.builder.api.annotations.BuilderMethod
+import org.codeblessing.sourceamazing.builder.api.annotations.ExpectedClazzModelFromSuperiorBuilder
+import org.codeblessing.sourceamazing.builder.api.annotations.NewClazzModel
+import org.codeblessing.sourceamazing.builder.api.annotations.SetAsValue
+import org.codeblessing.sourceamazing.builder.api.annotations.SetClazzModelOfAlias
+import org.codeblessing.sourceamazing.example.schema.Employee
+import org.codeblessing.sourceamazing.example.schema.PhoneNumber
+import org.codeblessing.sourceamazing.example.schema.PhoneTypeEnum
+
+@Builder
+@ExpectedClazzModelFromSuperiorBuilder(clazz = Employee::class, alias = "employee")
+interface EmployeeDsl {
+
+    @BuilderMethod
+    @NewClazzModel(clazz = PhoneNumber::class, alias = "phoneEntry")
+    @SetClazzModelOfAlias(alias = "employee", clazzProperty = "phoneNumbers", referencedAlias = "phoneEntry")
+    fun phoneNumber(
+        @SetAsValue(alias = "phoneEntry", clazzProperty = "phoneType") type: PhoneTypeEnum,
+        @SetAsValue(alias = "phoneEntry", clazzProperty = "phoneNumber") phoneNumber: String,
+    ): EmployeeDsl
+}
+```
+
+Here, we again define a method to create a `PhoneNumber` model instance.
+As there was already an `Employee` model created by the superior builder,
+we declare it using
+`@ExpectedClazzModelFromSuperiorBuilder(clazz = Employee::class, alias = "employee")`.
+
+The `@NewClazzModel` creates a new `PhoneNumber` model, and the
+`@SetClazzModelOfAlias` adds it to the "phoneNumbers" property of the
+"employee" model.
+
+All facet values (phone type and phone number) are set directly via
+method parameters using `@SetAsValue`.
+
+> **_Using fixed values_**
 >
+> If you want to define fixed/default values instead of values provided
+> by method parameters, you can use annotations like:
+> ```kotlin
+> @SetFixedBooleanValue(alias = "myModel", clazzProperty = "isActive", value = true)
+> @SetFixedIntValue(alias = "myModel", clazzProperty = "maxCount", value = 255)
+> @SetFixedStringValue(alias = "myModel", clazzProperty = "status", value = "active")
 > ```
-
-Now that we have the root input interface, we want to continue with the _HtmlPage_ builder:
-
-```kotlin
-package org.codeblessing.sourceamazing.example.dsl
-
-import org.codeblessing.sourceamazing.builder.api.annotations.Builder
-import org.codeblessing.sourceamazing.builder.api.annotations.BuilderMethod
-import org.codeblessing.sourceamazing.builder.api.annotations.ExpectedAliasFromSuperiorBuilder
-import org.codeblessing.sourceamazing.builder.api.annotations.IgnoreNullFacetValue
-import org.codeblessing.sourceamazing.builder.api.annotations.InjectBuilder
-import org.codeblessing.sourceamazing.builder.api.annotations.NewConcept
-import org.codeblessing.sourceamazing.builder.api.annotations.SetAliasConceptIdentifierReferenceFacetValue
-import org.codeblessing.sourceamazing.builder.api.annotations.SetFacetValue
-import org.codeblessing.sourceamazing.builder.api.annotations.SetRandomConceptIdentifierValue
-import org.codeblessing.sourceamazing.builder.api.annotations.WithNewBuilder
-import org.codeblessing.sourceamazing.example.concepts.HtmlPageConcept
-import org.codeblessing.sourceamazing.example.concepts.HtmlPageSectionConcept
-
-@Builder
-@ExpectedAliasFromSuperiorBuilder(conceptAlias = "htmlPage")
-interface HtmlPageBuilder {
-
-    @BuilderMethod
-    @WithNewBuilder(HtmlPageSectionBuilder::class)
-    @NewConcept(concept = HtmlPageSectionConcept::class, declareConceptAlias = "htmlSection")
-    @SetRandomConceptIdentifierValue(conceptToModifyAlias = "htmlSection")
-    @SetAliasConceptIdentifierReferenceFacetValue(conceptToModifyAlias = "htmlPage", facetToModify = HtmlPageConcept.SectionsFacet::class, referencedConceptAlias = "htmlSection")
-    fun addHtmlSection(
-        @InjectBuilder
-        builder: HtmlPageSectionBuilder.() -> Unit
-    )
-
-    @BuilderMethod
-    @WithNewBuilder(HtmlPageSectionBuilder::class)
-    @NewConcept(concept = HtmlPageSectionConcept::class, declareConceptAlias = "htmlSection")
-    @SetRandomConceptIdentifierValue(conceptToModifyAlias = "htmlSection")
-    @SetAliasConceptIdentifierReferenceFacetValue(conceptToModifyAlias = "htmlPage", facetToModify = HtmlPageConcept.SectionsFacet::class, referencedConceptAlias = "htmlSection")
-    fun addHtmlSection(
-        @SetFacetValue(conceptToModifyAlias = "htmlSection", facetToModify = HtmlPageSectionConcept.SectionNameFacet::class)
-        @IgnoreNullFacetValue
-        sectionName: String?,
-
-        @InjectBuilder
-        builder: HtmlPageSectionBuilder.() -> Unit
-    )
-
-}
-```
-
-Here, we again define methods to create a _HtmlPageSection_ concept instance.
-As there was already a HtmlPageConcept created by the superior builder, we declare the alias under which 
-we expect that concept. This is done here with `@ExpectedAliasFromSuperiorBuilder(conceptAlias = "htmlPage")`.
-
-In this Builder is one new Annotation: The `@SetAliasConceptIdentifierReferenceFacetValue` annotation does 
-the following: It changes a facet of an already created concept (in this case the `SectionNameFacet` of the superior/previously 
-created HtmlPageConcept instance) defined by an alias (in this case "htmlPage") by adding a value 
-to the facet defined with `facetToModify`. The value to add is a concept identifier specified with the alias `referencedConceptAlias`
-(in this case "htmlSection").
-
-Ok, that was complicated. In short: Add to the facet `SectionsFacet` of the "htmlPage" concept the concept identifier of "htmlSection".
-As a result, the `SectionsFacet` of the concept under "htmlPage" points to the concept under "htmlSection".
-Pointing to concepts only works for Facets of type `@ReferenceFacet`, not for simple type facets 
-(`@StringFacet`, `@IntFacet`, `@BooleanFacet`, `@EnumFacet`).
-
-
-Here the code for the last Builder:
-```kotlin
-package org.codeblessing.sourceamazing.example.dsl
-
-import org.codeblessing.sourceamazing.builder.api.annotations.Builder
-import org.codeblessing.sourceamazing.builder.api.annotations.BuilderMethod
-import org.codeblessing.sourceamazing.builder.api.annotations.ExpectedAliasFromSuperiorBuilder
-import org.codeblessing.sourceamazing.builder.api.annotations.NewConcept
-import org.codeblessing.sourceamazing.builder.api.annotations.SetAliasConceptIdentifierReferenceFacetValue
-import org.codeblessing.sourceamazing.builder.api.annotations.SetFacetValue
-import org.codeblessing.sourceamazing.builder.api.annotations.SetFixedBooleanFacetValue
-import org.codeblessing.sourceamazing.builder.api.annotations.SetFixedIntFacetValue
-import org.codeblessing.sourceamazing.builder.api.annotations.SetRandomConceptIdentifierValue
-import org.codeblessing.sourceamazing.example.concepts.HtmlInputFieldConcept
-import org.codeblessing.sourceamazing.example.concepts.HtmlPageSectionConcept
-
-@Builder
-@ExpectedAliasFromSuperiorBuilder(conceptAlias = "htmlSection")
-interface HtmlPageSectionBuilder {
-
-    @BuilderMethod
-    fun setSectionName(
-        @SetFacetValue("htmlSection", facetToModify = HtmlPageSectionConcept.SectionNameFacet::class)
-        sectionName: String
-    )
-
-    @BuilderMethod
-    @NewConcept(concept = HtmlInputFieldConcept::class, declareConceptAlias = "htmlInputField")
-    @SetRandomConceptIdentifierValue(conceptToModifyAlias = "htmlInputField")
-    @SetAliasConceptIdentifierReferenceFacetValue(conceptToModifyAlias = "htmlSection", facetToModify = HtmlPageSectionConcept.FieldsFacet::class, referencedConceptAlias = "htmlInputField")
-    fun addInputField(
-        @SetFacetValue(conceptToModifyAlias = "htmlInputField", HtmlInputFieldConcept.FieldNameFacet::class) fieldName: String,
-        @SetFacetValue(conceptToModifyAlias = "htmlInputField", HtmlInputFieldConcept.RequiredFacet::class) required: Boolean = true,
-        @SetFacetValue(conceptToModifyAlias = "htmlInputField", HtmlInputFieldConcept.MaxFieldLengthFacet::class) maxFieldLength: Int = 255,
-    )
-
-    @BuilderMethod
-    @NewConcept(concept = HtmlInputFieldConcept::class, declareConceptAlias = "htmlInputField")
-    @SetRandomConceptIdentifierValue(conceptToModifyAlias = "htmlInputField")
-    @SetAliasConceptIdentifierReferenceFacetValue(conceptToModifyAlias = "htmlSection", facetToModify = HtmlPageSectionConcept.FieldsFacet::class, referencedConceptAlias = "htmlInputField")
-    @SetFixedBooleanFacetValue(conceptToModifyAlias = "htmlInputField", facetToModify = HtmlInputFieldConcept.RequiredFacet::class, value = true)
-    @SetFixedIntFacetValue(conceptToModifyAlias = "htmlInputField", facetToModify = HtmlInputFieldConcept.MaxFieldLengthFacet::class, value = 255)
-    fun addInputField(
-        @SetFacetValue(conceptToModifyAlias = "htmlInputField", HtmlInputFieldConcept.FieldNameFacet::class) fieldName: String,
-    )
-
-}
-```
-
-What is new here is a method to only set a facet and not create a new child concept instance.
-```kotlin
-    @BuilderMethod
-    fun setSectionName(
-        @SetFacetValue("htmlSection", facetToModify = HtmlPageSectionConcept.SectionNameFacet::class)
-        sectionName: String
-    )
-```
-
-The other two methods `addInputField` create an instance of a _HtmlInputField_. As we define all data
-by annotations on this two methods, no additional builder is needed.
-
-The new annotations on this method are
-```kotlin
-@SetFixedBooleanFacetValue(conceptToModifyAlias = "htmlInputField", facetToModify = HtmlInputFieldConcept.RequiredFacet::class, value = true)
-@SetFixedIntFacetValue(conceptToModifyAlias = "htmlInputField", facetToModify = HtmlInputFieldConcept.MaxFieldLengthFacet::class, value = 255)
-```
-These annotations define fix values (instead of values provided by method parameters) for some facets.
-
-With this last builder, we are complete and can start using this DSLs/Builders.
+> These annotations define fixed values on method level instead of
+> values provided by method parameters.
 
 ## Using the builder/DSL interfaces
 
-As defined at the beginning, we have on the `HtmlFormDataCollector` class the new method 
-`collectHtmlFormInputData`. The only parameter of this method is our root DSL interface `HtmlFormBuilder`.
+Now we update the `PhonebookEntryPoint.kt` to wire the builder with
+SourceAmazing, and use it in the `PhonebookDataCollector`.
 
-We can now use this interface to define a new HTML page, in this example to register a DNS domain.
+First, update the `PhonebookDataCollector`:
 
 ```kotlin
-    
-    fun collectHtmlFormInputData(dataCollector: HtmlFormBuilder) {
-        dataCollector.addHtmlPage("Domains") {
-            addHtmlSection {
-                setSectionName("Domain ")
-                addInputField("DNS Domain Name", required = true, maxFieldLength = 255)
+package org.codeblessing.sourceamazing.example
+
+import org.codeblessing.sourceamazing.example.dsl.PhonebookDsl
+
+object PhonebookDataCollector {
+
+    fun collectPhonebookData(dataCollector: PhonebookDsl) {
+        dataCollector
+            .employee("John Smith") {
+                phoneNumber(PhoneTypeEnum.MOBILE, "+41-123-45-67")
+                phoneNumber(PhoneTypeEnum.LANDLINE, "+41-345-67-89")
             }
-            addHtmlSection("Domain Holder Information") {
-                addInputField("firstname", required = true, maxFieldLength = 255)
-                addInputField("lastname")
+            .employee("Maggie Smith") {
+                phoneNumber(PhoneTypeEnum.FAX, "+1-258-987-65-43")
             }
-        }
     }
+}
 
 ```
 
+Then update the `PhonebookEntryPoint.kt`:
+
+```kotlin
+package org.codeblessing.sourceamazing.example
+
+import org.codeblessing.sourceamazing.builder.api.BuilderApi
+import org.codeblessing.sourceamazing.example.dsl.PhonebookDsl
+import org.codeblessing.sourceamazing.schema.api.SchemaApi
+
+fun main() {
+
+    // collect the input data using SourceAmazing and receive an instance of EmployeePhonebook
+    // to query the collected data
+    val phonebook: EmployeePhonebook = SchemaApi.withSchema(EmployeePhonebook::class) { schemaContext ->
+        BuilderApi.withBuilder(schemaContext, PhonebookDsl::class) { phonebookDsl ->
+            PhonebookDataCollector.collectPhonebookData(phonebookDsl)
+        }
+    }
+
+    // Use the collected data to generate the phonebook output
+    PhonebookGenerator.generatePhonebook(phonebook)
+}
+
+```
+
+With `BuilderApi.withBuilder(schemaContext, PhonebookDsl::class)`, you declare a
+builder interface and SourceAmazing creates dynamically an implementation for that
+interface and passes it back to you (as lambda parameter `{ phonebookDsl -> }`).
+This provided `phonebookDsl` instance can then be used to add data to your
+data model.
+
 ## Next steps
 
-Before we can start writing output templates, we have to introduce accessor methods to access 
-the values we collected by the DSL.
+Now that we have the input data collected, we should write some templates
+to generate the phonebook output.
+
+**Next step:** [Defining The Output](06-Defining-The-Output)

@@ -1,89 +1,72 @@
-Let's assume that we want to build the HTML source code for a simple 
-HTML GUI to manage person-related information like their names and address 
-information or the company they are working for.
-We want to generate our HTML source code automatically based on some 
-definitions that we store and maintain in an XML file or maintained as 
-a kotlin file with a DSL.
+Let's assume that we want to build a simple employee phonebook application
+that generates a formatted text file listing all employees and their
+phone numbers.
+We want to generate the phonebook output automatically based on some
+definitions that we maintain as a Kotlin DSL.
 
-## The input for the generated code
+## The data model
 
-In a first step we define the main concepts we need for our simple HTML form application. 
-We define the so-called _**concepts**_:
+In a first step we define the main data classes we need for our
+employee phonebook application:
 
-1. _HtmlPage_ concept:
-The HTML page shows all information about e.g. a person or a 
-company on one page.
- 
-2. _HtmlPageSection_ concept: 
-One page can have multiple sections. Let's assume, on the person page 
-you have the section "names" and a second section "address" to group 
-the different fields.
- 
-3. _HtmlInputField_ concept: 
-One section can have multiple fields, e.g. the field "firstname", the 
-field "lastname". On a second section, you have the information 
-like "street", "postalCode", "city", "country"
+1. _EmployeePhonebook_:
+The root of our data model. It contains a list of all employees.
 
-After having the main concepts defined, we continue to define some 
-additional data for each concept, the so-called _**facets**_:
-* Each _HtmlPage_ should have a title (_pageTitle_), e.g. "Person" or "Company".
-* Same for the _HtmlPageSection_, they also need a name (_sectionName_) like 
-"Person names", "Person address", "Company name" or 
-"Company address information". 
-But this section name is to be defined as optional.
-* For each _HtmlInputField_, we can define a field name (_fieldName_) like 
-"Firstname", "Lastname" or "Company Name".
-* Additionally, for the _HtmlInputField_, we want to define the maximum 
-characters that can be typed in (_maxFieldLength_) 
-* And we define per _HtmlInputField_ whether you can leave the field blank 
-or not (_required_).
+2. _Employee_:
+Each employee has a name and a list of phone numbers.
 
-As the three concepts are in relation to each other, we need some additional 
-facets to connect them:
-* Each _HtmlPage_ has a facet to list its sections (_sections_).
-* Each _HtmlPageSection_ has a facet to list its input fields (_fields_)
+3. _PhoneNumber_:
+Each phone number has a type (mobile, landline, fax) and the
+actual phone number string.
 
-This brings us to the following tree of concepts, also called the _**schema**_:
+After having the main classes defined, we continue to define some
+additional data for each class, the _**properties**_:
+* The _EmployeePhonebook_ has a list of employees (_employees_).
+* Each _Employee_ has a name (_employeeName_) and a list of
+phone numbers (_phoneNumbers_).
+* Each _PhoneNumber_ has a type (_phoneType_) like MOBILE, LANDLINE
+or FAX and the actual number string (_phoneNumber_).
+
+This brings us to the following data model:
 
 ```mermaid
 ---
-title: Domain Schema
+title: Data Model
 ---
 
 erDiagram
-    HtmlPage ||--o{ HtmlPageSection : "one page contains zero to many sections"
-    HtmlPage {
-        string pageTitle
-        HtmlPageSection sections
+    EmployeePhonebook ||--o{ Employee : "one phonebook contains zero to many employees"
+    EmployeePhonebook {
+        Employee employees
     }
-    HtmlPageSection ||--o{ HtmlInputField : "one section contains zero to many input fields"
-    HtmlPageSection {
-        string sectionName
-        HtmlInputField fields
+    Employee ||--o{ PhoneNumber : "one employee has zero to many phone numbers"
+    Employee {
+        string employeeName
+        PhoneNumber phoneNumbers
     }
-    HtmlInputField {
-        string fieldName
-        boolean required
-        int maxFieldLength
+    PhoneNumber {
+        PhoneTypeEnum phoneType
+        string phoneNumber
     }
-    
+
 ```
 
-The keywords we learned on this page:
+Some keywords used in this documentation:
 
-* The whole tree/forest of concepts is called the _**Schema**_.
+* The whole tree of classes is called the _**Schema**_.
 
-* The Schema contains _**Concepts**_ 
-like _HtmlPage_, _HtmlPageSection_, _HtmlInputField_.
+* The Schema contains _**Classes**_ (or interfaces)
+like _EmployeePhonebook_, _Employee_, _PhoneNumber_.
 
-* Each Concept can have multiple _**Facets**_ 
-like _pageTitle_, _sections_, _sectionName_, _fields_, _fieldName_, _required_, _maxFieldLength_.
+* Each Class can have multiple _**Properties**_
+like _employees_, _employeeName_, _phoneNumbers_, _phoneType_, _phoneNumber_.
 
 ## The output of the code generation
 
-To work with the given input, we need to fill it into a template text 
-and to write the template output to a source file, the resulting HTML file.
+To work with the given input, we need to fill it into a template text
+and to write the template output to a file.
 
-The template contains placeholders that will be filled with the definition
-data.
- 
+The template contains placeholders that will be filled with the
+collected data.
+
+**Next step:** [Install Sourceamazing](02-Install-Sourceamazing)
