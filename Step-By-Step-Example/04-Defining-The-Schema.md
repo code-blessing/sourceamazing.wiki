@@ -58,16 +58,31 @@ That's it! SourceAmazing will analyze these classes via Kotlin reflection
 and automatically build a schema from them. The properties define the
 structure, and the types are validated automatically.
 
-Note: You can use `data class`, `interface`, or a mix of both.
-Use `data class` when all properties are known at compile time.
-Use `interface` when you want SourceAmazing to create dynamic proxy
-implementations.
+> **Data class vs interface:** Use `data class` when you want SourceAmazing
+> to create a real instance of this class. Use `interface` when you want 
+> SourceAmazing to create dynamic proxy implementations. A key behavioral 
+> difference:
+> interfaces support circular references between models (via lazy proxy
+> resolution), while data classes do not (they are eagerly instantiated).
+
+## Property cardinality
+
+SourceAmazing determines cardinality from the Kotlin type:
+
+| Kotlin Type | Cardinality |
+|---|---|
+| `val x: String` | Exactly one (required) |
+| `val x: String?` | Zero or one (optional, defaults to `null`) |
+| `val x: List<T>` | Zero to many (defaults to empty list) |
+| `val x: Set<T>` | Zero to many, unique (defaults to empty set) |
+
+For more details on property types, references, and inheritance, see the
+[Schema Guide](../Reference/Schema-Guide).
 
 ## Accessing the data
 
 Since the schema is defined with plain Kotlin classes and interfaces,
-you access the collected data directly through normal Kotlin properties.
-There are no special annotations needed for data access:
+you access the collected data directly through normal Kotlin properties:
 
 ```kotlin
 val phonebook: EmployeePhonebook = SchemaApi.withSchema(EmployeePhonebook::class) { ... }

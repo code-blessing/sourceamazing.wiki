@@ -193,6 +193,11 @@ interface and passes it back to you (as lambda parameter `{ phonebookDsl -> }`).
 This provided `phonebookDsl` instance can then be used to add data to your
 data model.
 
+## See also
+
+- [Builder Annotations Guide](../Reference/Builder-Annotations-Guide) — complete annotation reference, alias system, DSL vs builder style
+- [Data Collection API Guide](../Reference/Data-Collection-API-Guide) — the low-level API for programmatic data collection without builders
+
 ## Next steps
 
 Now that we have the input data collected, we should write some templates

@@ -95,10 +95,7 @@ Employee: Maggie Smith
 =================================
 ```
 
-Play around by adding some more employee definitions into the DSL and
-extend the model with more classes and properties.
+Try adding more employee definitions to the DSL, or extend the model
+with additional classes and properties.
 
-## You finished this tutorial successfully
-
-Congratulation! Your code generation journey with more sophisticated beautiful
-code has started right now.
+For more advanced features, see the [Reference Guides](../Home#reference-guides).
