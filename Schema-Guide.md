@@ -1,7 +1,7 @@
 # Schema Guide
 
 This guide covers all schema features. For a hands-on introduction,
-see the [Step-By-Step Example](../Step-By-Step-Example/01-The-Example-Project).
+see the [Step-By-Step Example](01-The-Example-Project).
 
 ## Property Types & Cardinality
 

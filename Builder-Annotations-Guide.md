@@ -5,7 +5,7 @@ SourceAmazing creates dynamic proxy implementations at runtime — you never
 implement the interface yourself.
 
 For a hands-on introduction, see
-[Defining The Input DSL](../Step-By-Step-Example/05-Defining-The-Input-Dsl).
+[Defining The Input DSL](05-Defining-The-Input-Dsl).
 
 ## Annotation Reference
 

@@ -195,8 +195,8 @@ data model.
 
 ## See also
 
-- [Builder Annotations Guide](../Reference/Builder-Annotations-Guide) — complete annotation reference, alias system, DSL vs builder style
-- [Data Collection API Guide](../Reference/Data-Collection-API-Guide) — the low-level API for programmatic data collection without builders
+- [Builder Annotations Guide](Builder-Annotations-Guide) — complete annotation reference, alias system, DSL vs builder style
+- [Data Collection API Guide](Data-Collection-API-Guide) — the low-level API for programmatic data collection without builders
 
 ## Next steps
 

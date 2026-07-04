@@ -77,7 +77,7 @@ SourceAmazing determines cardinality from the Kotlin type:
 | `val x: Set<T>` | Zero to many, unique (defaults to empty set) |
 
 For more details on property types, references, and inheritance, see the
-[Schema Guide](../Reference/Schema-Guide).
+[Schema Guide](Schema-Guide).
 
 ## Accessing the data
 
