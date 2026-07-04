@@ -98,4 +98,4 @@ Employee: Maggie Smith
 Try adding more employee definitions to the DSL, or extend the model
 with additional classes and properties.
 
-For more advanced features, see the [Reference Guides](../Home#reference-guides).
+For more advanced features, see the [Reference Guides](Home#reference-guides).
